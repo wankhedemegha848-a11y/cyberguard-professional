@@ -1,0 +1,47 @@
+
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cyberguard-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cyberguard-backend
+    environment:
+      DATABASE_URL: postgresql://cyberguard_user:cyberguard_pass@database:5432/cyberguard_db
+    depends_on:
+      database:
+        condition: service_healthy
+    expose:
+      - "5000"
+    restart: unless-stopped
+
+  database:
+    image: postgres:16
+    container_name: cyberguard-database
+    environment:
+      POSTGRES_DB: cyberguard_db
+      POSTGRES_USER: cyberguard_user
+      POSTGRES_PASSWORD: cyberguard_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cyberguard_user -d cyberguard_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
