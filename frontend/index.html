@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberGuard Security Monitoring Dashboard">
+    <title>CyberGuard | Security Operations Center</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>🛡 CyberGuard</h2>
+        <p class="subtitle">SECURITY OPERATIONS CENTER</p>
+
+        <nav>
+            <a class="active" href="#dashboard">Dashboard</a>
+            <a href="#monitoring">System Monitoring</a>
+            <a href="#network">Network Activity</a>
+            <a href="#events">Security Events</a>
+            <a href="#health">System Health</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <span id="service-status">Connecting...</span>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Cybersecurity monitoring and system intelligence</p>
+            </div>
+            <div class="user-info">Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Welcome to CyberGuard</h2>
+                <p>Your centralized security monitoring environment</p>
+            </div>
+            <span class="live-badge">● LIVE MONITORING</span>
+        </section>
+
+        <section class="stats-grid" id="monitoring">
+
+            <div class="stat-card">
+                <p>CPU Usage</p>
+                <h2 id="cpu-usage">--</h2>
+                <span>Processor utilization</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Memory Usage</p>
+                <h2 id="memory-usage">--</h2>
+                <span>Memory utilization</span>
+            </div>
+
+            <div class="stat-card" id="network">
+                <p>Disk Usage</p>
+                <h2 id="disk-usage">--</h2>
+                <span>Storage utilization</span>
+            </div>
+
+            <div class="stat-card" id="health">
+                <p>System Uptime</p>
+                <h2 id="system-uptime">--</h2>
+                <span>Application availability</span>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+                <h3>System Activity Overview</h3>
+                <canvas id="activityChart"></canvas>
+                <p id="last-updated">Waiting for system metrics...</p>
+            </div>
+
+            <div class="panel" id="events">
+                <h3>Security Events</h3>
+
+                <div id="event-list">
+                    <div class="alert-item info">
+                        <strong>Monitoring Service</strong>
+                        <p>Waiting for backend connection.</p>
+                    </div>
+                    <div class="alert-item warning">
+                        <strong>Threat Detection</strong>
+                        <p>Threat detection is not configured yet.</p>
+                    </div>
+                    <div class="alert-item success">
+                        <strong>System Status</strong>
+                        <p>Dashboard initialized successfully.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            CyberGuard Security Operations Center
+        </footer>
+
+    </main>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
